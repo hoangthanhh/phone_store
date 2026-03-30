@@ -8,9 +8,8 @@ import java.math.BigDecimal;
 @Table(name = "chi_tiet_don_hang")
 public class OrderDetail {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+    @Column(name = "ma_ctdh", length = 20)
+    private String maCtdh;
     @ManyToOne
     @JoinColumn(name = "ma_don_hang")
     private Order order;

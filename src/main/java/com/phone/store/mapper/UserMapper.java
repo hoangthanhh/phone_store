@@ -5,6 +5,8 @@ import com.phone.store.dto.response.UserResponseDTO;
 import com.phone.store.entity.User;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
+
 @Component
 public class UserMapper {
 
@@ -18,7 +20,8 @@ public class UserMapper {
                 .fullName(dto.getFullName())
                 .email(dto.getEmail())
                 .soDienThoai(dto.getSoDienThoai())
-                .phanQuyen("khach_hang")
+                .ngayTao(LocalDateTime.now())
+                .phanQuyen(User.UserRole.khach_hang)
                 .build();
     }
 
@@ -33,7 +36,7 @@ public class UserMapper {
                 .fullName(user.getFullName())
                 .avatar(user.getAvatar())
                 .email(user.getEmail())
-                .phanQuyen(user.getPhanQuyen())
+                .phanQuyen(user.getPhanQuyen().name())
                 .soDienThoai(user.getSoDienThoai())
                 .ngayTao(user.getNgayTao())
                 .build();
