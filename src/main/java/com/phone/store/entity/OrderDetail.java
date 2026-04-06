@@ -16,8 +16,11 @@ public class OrderDetail {
 
     @ManyToOne
     @JoinColumn(name = "ma_bien_the")
-    private ProductVariant variant;
+    private ProductVariant productVariant;
 
+    @Column(name = "so_luong")
     private int soLuong;
-    private BigDecimal giaBanLucMua; // Quan trọng: Lưu giá tại thời điểm mua để làm báo cáo
+
+    @Column(name = "gia_luc_mua")
+    private BigDecimal giaLucMua; // Quan trọng: Lưu giá tại thời điểm mua để làm báo cáo
 }

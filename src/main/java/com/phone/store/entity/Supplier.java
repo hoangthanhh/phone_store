@@ -27,6 +27,6 @@ public class Supplier {
     @Column(name = "dien_thoai", length = 20)
     private String dienThoai;
 
-    @OneToMany(mappedBy = "supplier", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "supplier")
     private List<Product> products;
 }

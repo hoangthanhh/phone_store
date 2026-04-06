@@ -27,6 +27,6 @@ public class Category {
 
     // QUAN HỆ: Một danh mục có nhiều sản phẩm
     // mappedBy trỏ tới tên biến "category" trong class Product sau này
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "category")
     private List<Product> products;
 }

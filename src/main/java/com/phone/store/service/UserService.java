@@ -121,10 +121,10 @@ public class UserService {
     }
 
     // 5. Xóa người dùng
-    public void deleteUser(String id) {
-        if (!userRepository.existsById(id)) {
-            throw new RuntimeException("Không tìm thấy người dùng để xóa");
-        }
-        userRepository.deleteById(id);
-    }
+//    public void deleteUser(String id) {
+//        if (!userRepository.existsById(id)) {
+//            throw new RuntimeException("Không tìm thấy người dùng để xóa");
+//        }
+//        userRepository.deleteById(id);
+//    }
 }

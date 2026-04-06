@@ -49,9 +49,9 @@ public class User {
         }
     }
 
-    // 1. Một User có nhiều địa chỉ giao hàng
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<ShippingAddress> addresses;
+    // 1. Một User có 1 địa chỉ giao hàng
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private ShippingAddress address;
 
     // 2. Một User có một giỏ hàng duy nhất (Quan hệ 1-1 hoặc 1-N tùy logic)
     @OneToOne(mappedBy = "user")
@@ -62,7 +62,7 @@ public class User {
     private List<Order> orders;
 
     // 4. Một User có thể để lại nhiều đánh giá sản phẩm
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Review> reviews;
 
     public enum UserRole { admin, khach_hang }

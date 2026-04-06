@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Table(name = "bien_the")
@@ -27,12 +28,23 @@ public class ProductVariant {
     @Column(name = "img_bien_the", columnDefinition = "TEXT")
     private String hinhAnh;
 
+    @Column(name = "mau_sac")
     private String mauSac;
+
+    @Column(name = "ram")
     private String ram;
+
+    @Column(name = "dung_luong")
     private String dungLuong;
 
     @Column(name = "gia", precision = 15, scale = 2)
     private BigDecimal gia;
+
+    @OneToMany(mappedBy = "productVariant", cascade = CascadeType.ALL)
+    private List<CartDetail> cartDetails;
+
+    @OneToMany(mappedBy = "productVariant", cascade = CascadeType.ALL)
+    private List<OrderDetail> orderDetails;
 
     private int soLuongKho;
 }

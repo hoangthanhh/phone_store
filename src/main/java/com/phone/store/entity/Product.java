@@ -40,10 +40,10 @@ public class Product {
 
     // 1. Một sản phẩm có nhiều biến thể (iPhone 15 có bản 128GB, 256GB...)
     // CascadeType.ALL: Xóa sản phẩm sẽ xóa hết biến thể đi kèm
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "product", orphanRemoval = true)
     private List<ProductVariant> variants;
 
     // 2. Một sản phẩm có nhiều lượt đánh giá từ khách hàng
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     private List<Review> reviews;
 }

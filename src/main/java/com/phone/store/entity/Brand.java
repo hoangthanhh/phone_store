@@ -24,6 +24,6 @@ public class Brand {
     @Column(name = "ngay_tao")
     private LocalDateTime ngayTao;
 
-    @OneToMany(mappedBy = "brand", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "brand")
     private List<Product> products;
 }

@@ -67,9 +67,9 @@ public class UserController {
 
     // 5. DELETE: Xóa người dùng
     // URL: DELETE http://localhost:8888/api/users/{id}
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable String id) {
-        userService.deleteUser(id);
-        return ResponseEntity.ok("Xóa người dùng thành công!");
-    }
+//    @DeleteMapping("/{id}")
+//    public ResponseEntity<String> deleteUser(@PathVariable String id) {
+//        userService.deleteUser(id);
+//        return ResponseEntity.ok("Xóa người dùng thành công!");
+//    }
 }
