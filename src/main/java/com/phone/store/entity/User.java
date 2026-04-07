@@ -49,12 +49,10 @@ public class User {
         }
     }
 
-    // 1. Một User có 1 địa chỉ giao hàng
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private ShippingAddress address;
 
-    // 2. Một User có một giỏ hàng duy nhất (Quan hệ 1-1 hoặc 1-N tùy logic)
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private Cart cart;
 
     // 3. Một User có thể có nhiều đơn hàng đã mua

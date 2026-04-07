@@ -38,4 +38,7 @@ public class Review {
 
     @Column(name = "ngay_danh_gia")
     private LocalDateTime ngayDanhGia;
+
+    @Column(name = "trang_thai")
+    private Boolean trangThai = true; // true = Đang hiển thị, false = Đã bị Admin ẩn
 }

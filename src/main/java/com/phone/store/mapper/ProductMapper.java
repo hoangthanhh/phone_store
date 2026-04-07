@@ -37,7 +37,6 @@ public class ProductMapper {
         Product entity = new Product();
         entity.setMaSanPham(dto.getMaSanPham());
         entity.setTenSanPham(dto.getTenSanPham());
-        // Lưu ý: Category/Brand/Supplier sẽ được set trong Service sau khi tìm thấy từ DB
         return entity;
     }
 }

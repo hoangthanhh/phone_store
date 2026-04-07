@@ -82,22 +82,10 @@ public class SupplierService {
     }
 
     // 5. Xóa
-    @Transactional
     public void deleteSupplier(String id) {
-        // 1. Kiểm tra tồn tại
-        Supplier supplier = supplierRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy nhà cung cấp để xóa"));
-
-        // 2. Tìm tất cả sản phẩm đang thuộc thương hiệu này
-        List<Product> products = supplier.getProducts();
-
-        if (products != null && !products.isEmpty()) {
-            for (Product product : products) {
-                product.setSupplier(null);
-            }
-            productRepository.saveAll(products);
+        if (productRepository.existsBySupplier_MaNhaCungCap(id)) {
+            throw new RuntimeException("Không thể xóa! Đang có sản phẩm thuộc nhà cung cấp này.");
         }
-
-        supplierRepository.delete(supplier);
+        supplierRepository.deleteById(id);
     }
 }

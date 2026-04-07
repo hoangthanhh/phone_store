@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, String> {
+    boolean existsByPromotion_MaKhuyenMai(String maKhuyenMai);
+    boolean existsByUser_MaUser(String maUser);
 }

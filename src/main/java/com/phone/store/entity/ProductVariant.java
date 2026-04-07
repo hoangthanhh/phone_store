@@ -43,7 +43,7 @@ public class ProductVariant {
     @OneToMany(mappedBy = "productVariant", cascade = CascadeType.ALL)
     private List<CartDetail> cartDetails;
 
-    @OneToMany(mappedBy = "productVariant", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "productVariant")
     private List<OrderDetail> orderDetails;
 
     private int soLuongKho;

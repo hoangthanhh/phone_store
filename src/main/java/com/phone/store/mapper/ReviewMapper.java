@@ -12,19 +12,20 @@ public class ReviewMapper {
         return ReviewResponseDTO.builder()
                 .maDanhGia(entity.getMaDanhGia())
 
-                .tenKhachHang(entity.getUser() != null
+                // Ưu tiên lấy FullName (nếu khách có nhập), không thì lấy Tên đăng nhập
+                // (Chắc chắn entity.getUser() không bao giờ null nhờ logic chặn xóa)
+                .tenKhachHang(entity.getUser().getFullName() != null
                         ? entity.getUser().getFullName()
-                        : "Khách hàng ẩn danh")
+                        : entity.getUser().getTenUser())
 
-                // Lấy tên Sản phẩm
-                .tenSanPham(entity.getProduct() != null
-                        ? entity.getProduct().getTenSanPham()
-                        : "Sản phẩm không xác định")
+                // Chắc chắn entity.getProduct() không bao giờ null
+                .tenSanPham(entity.getProduct().getTenSanPham())
 
                 .soSao(entity.getSoSao())
                 .noiDung(entity.getNoiDung())
                 .phanHoi(entity.getPhanHoi())
                 .ngayDanhGia(entity.getNgayDanhGia())
+                .trangThai(entity.getTrangThai())
                 .build();
     }
 }

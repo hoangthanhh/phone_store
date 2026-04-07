@@ -78,26 +78,10 @@ public class BrandService {
         return brandMapper.toResponseDTO(brandRepository.save(brand));
     }
 
-    // 5. Xóa danh mục
-    @Transactional
     public void deleteBrand(String id) {
-        // 1. Kiểm tra tồn tại
-        Brand brand = brandRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy thương hiệu để xóa"));
-
-        // 2. Tìm tất cả sản phẩm đang thuộc thương hiệu này
-        List<Product> products = brand.getProducts();
-
-        if (products != null && !products.isEmpty()) {
-            // 3. Set Null cho từng sản phẩm để giải phóng khóa ngoại
-            for (Product product : products) {
-                product.setBrand(null);
-            }
-            // Lưu thay đổi của các sản phẩm
-            productRepository.saveAll(products);
+        if (productRepository.existsByBrand_MaThuongHieu(id)) {
+            throw new RuntimeException("Không thể xóa! Đang có sản phẩm thuộc thương hiệu này.");
         }
-
-        // 4. Bây giờ mới xóa Thương hiệu một cách an toàn
-        brandRepository.delete(brand);
+        brandRepository.deleteById(id);
     }
 }

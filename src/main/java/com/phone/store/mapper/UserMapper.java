@@ -15,6 +15,7 @@ public class UserMapper {
         if (dto == null) return null;
 
         return User.builder()
+                .maUser(dto.getMaUser())
                 .tenUser(dto.getTenUser())
                 .password(dto.getPassword())
                 .fullName(dto.getFullName())

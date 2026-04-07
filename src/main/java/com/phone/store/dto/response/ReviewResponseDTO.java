@@ -21,4 +21,6 @@ public class ReviewResponseDTO {
 
     // Nên bổ sung ngày đánh giá để Admin có thể sắp xếp bài mới nhất lên đầu
     private LocalDateTime ngayDanhGia;
+
+    private Boolean trangThai;
 }

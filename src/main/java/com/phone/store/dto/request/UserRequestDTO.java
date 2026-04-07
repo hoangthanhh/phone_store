@@ -9,6 +9,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class UserRequestDTO {
+    @NotBlank(message = "Mã user ko được để trống")
+    @Size(max = 20, message = "Mã user ko được vượt quá 20 ký tự")
+    private String maUser;
 
     @NotBlank(message = "Tên đăng nhập không được để trống")
     @Size(min = 2, max = 55, message = "Tên đăng nhập phải từ 2 đến 55 ký tự")

@@ -2,13 +2,12 @@ package com.phone.store.controller;
 
 import com.phone.store.dto.request.UserRequestDTO;
 import com.phone.store.dto.request.UserUpdateDTO;
-import com.phone.store.dto.response.CategoryResponseDTO;
 import com.phone.store.dto.response.UserResponseDTO;
 import com.phone.store.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,20 +20,23 @@ public class UserController {
 
     private final UserService userService;
 
-    // login
+    // 0. POST: Đăng nhập (Có try-catch bắt lỗi sai pass/user)
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody UserRequestDTO loginReq) {
-        return ResponseEntity.ok(userService.login(loginReq.getTenUser(), loginReq.getPassword()));
+        try {
+            return ResponseEntity.ok(userService.login(loginReq.getTenUser(), loginReq.getPassword()));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     // 1. GET: Lấy danh sách tất cả người dùng
-    // URL: GET http://localhost:8888/api/users
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
-    // 2. Dùng cho Bảng quản lý (Có phân trang & Sắp xếp)
+    // 2. GET: Dùng cho Bảng quản lý (Có phân trang & Sắp xếp)
     @GetMapping("/page")
     public ResponseEntity<Page<UserResponseDTO>> getPaging(
             @RequestParam(defaultValue = "0") int page,
@@ -42,34 +44,46 @@ public class UserController {
         return ResponseEntity.ok(userService.getUsersWithPagination(page, size));
     }
 
-    // 2. GET: Lấy thông tin chi tiết 1 người dùng theo ID
-    // URL: GET http://localhost:8888/api/users/{id}
+    // 3. GET: Lấy thông tin chi tiết 1 người dùng theo ID
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable String id) {
-        return ResponseEntity.ok(userService.getUserById(id));
+    public ResponseEntity<?> getUserById(@PathVariable String id) {
+        try {
+            return ResponseEntity.ok(userService.getUserById(id));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
-    // 3. POST: Thêm mới người dùng (hoặc Đăng ký)
-    // URL: POST http://localhost:8888/api/users
+    // 4. POST: Thêm mới người dùng / Đăng ký (Trả về 201 Created và bắt lỗi trùng lặp)
     @PostMapping
-    public ResponseEntity<UserResponseDTO> createUser(@Valid @RequestBody UserRequestDTO dto) {
-        return ResponseEntity.ok(userService.createUser(dto));
+    public ResponseEntity<?> createUser(@Valid @RequestBody UserRequestDTO dto) {
+        try {
+            return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(dto));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
-    // 4. PUT: Cập nhật thông tin người dùng
-    // URL: PUT http://localhost:8888/api/users/{id}
+    // 5. PUT: Cập nhật thông tin người dùng (Bắt lỗi trùng tên đăng nhập mới)
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> updateUser(
+    public ResponseEntity<?> updateUser(
             @PathVariable String id,
             @Valid @RequestBody UserUpdateDTO dto) {
-        return ResponseEntity.ok(userService.updateUser(id, dto));
+        try {
+            return ResponseEntity.ok(userService.updateUser(id, dto));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
-    // 5. DELETE: Xóa người dùng
-    // URL: DELETE http://localhost:8888/api/users/{id}
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<String> deleteUser(@PathVariable String id) {
-//        userService.deleteUser(id);
-//        return ResponseEntity.ok("Xóa người dùng thành công!");
-//    }
+    // 6. DELETE: Xóa người dùng (bắt lỗi vùng cấm)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable String id) {
+        try {
+            userService.deleteUser(id);
+            return ResponseEntity.ok("Xóa người dùng thành công!");
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 }

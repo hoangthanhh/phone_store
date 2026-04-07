@@ -81,22 +81,10 @@ public class CategoryService {
         return categoryMapper.toResponseDTO(categoryRepository.save(category));
     }
 
-    // 5. Xóa danh mục
-    @Transactional
     public void deleteCategory(String id) {
-        // 1. Kiểm tra tồn tại
-        Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy danh mục để xóa"));
-
-        List<Product> products = category.getProducts();
-
-        if (products != null && !products.isEmpty()) {
-            for (Product product : products) {
-                product.setCategory(null);
-            }
-            productRepository.saveAll(products);
+        if (productRepository.existsByCategory_MaDanhMuc(id)) {
+            throw new RuntimeException("Không thể xóa! Đang có sản phẩm thuộc danh mục này.");
         }
-
-        categoryRepository.delete(category);
+        categoryRepository.deleteById(id);
     }
 }

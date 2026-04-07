@@ -3,6 +3,7 @@ package com.phone.store.controller;
 import com.phone.store.dto.request.BrandRequestDTO;
 import com.phone.store.dto.response.BrandResponseDTO;
 import com.phone.store.service.BrandService;
+import jakarta.validation.Valid; // Nhớ import thư viện này
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BrandController {
     private final BrandService brandService;
+
     // 1. Lấy danh sách tất cả thương hiệu
     @GetMapping
     public ResponseEntity<List<BrandResponseDTO>> getAll() {
@@ -30,28 +32,41 @@ public class BrandController {
         return ResponseEntity.ok(brandService.getBrandsWithPagination(page, size));
     }
 
-    // 2. Lấy chi tiết một thương hiệu theo ID
+    // 3. Lấy chi tiết một thương hiệu theo ID
     @GetMapping("/{id}")
     public ResponseEntity<BrandResponseDTO> getById(@PathVariable String id) {
         return ResponseEntity.ok(brandService.getBrandById(id));
     }
 
-    // 3. Thêm mới
+    // 4. Thêm mới (Thêm @Valid)
     @PostMapping
-    public ResponseEntity<BrandResponseDTO> create(@RequestBody BrandRequestDTO dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(brandService.createBrand(dto));
+    public ResponseEntity<?> create(@Valid @RequestBody BrandRequestDTO dto) {
+        try {
+            return ResponseEntity.status(HttpStatus.CREATED).body(brandService.createBrand(dto));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
-    // 4. Cập nhật
+    // 5. Cập nhật (Thêm @Valid)
     @PutMapping("/{id}")
-    public ResponseEntity<BrandResponseDTO> update(@PathVariable String id, @RequestBody BrandRequestDTO dto) {
-        return ResponseEntity.ok(brandService.updateBrand(id, dto));
+    public ResponseEntity<?> update(@PathVariable String id, @Valid @RequestBody BrandRequestDTO dto) {
+        try {
+            return ResponseEntity.ok(brandService.updateBrand(id, dto));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
-    // 5. Xóa (Xử lý Set Null cho sản phẩm bên trong)
+    // 6. Xóa (Sửa lại comment và thêm try-catch)
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable String id) {
-        brandService.deleteBrand(id);
-        return ResponseEntity.ok("Xóa thương hiệu thành công.");
+        try {
+            brandService.deleteBrand(id);
+            return ResponseEntity.ok("Xóa thương hiệu thành công.");
+        } catch (RuntimeException e) {
+            // Trả về mã lỗi 400 và câu thông báo "Không thể xóa! Đang có sản phẩm..." để FE hiển thị
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

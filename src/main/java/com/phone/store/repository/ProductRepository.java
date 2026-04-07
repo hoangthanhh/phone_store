@@ -17,10 +17,7 @@ public interface ProductRepository extends JpaRepository<Product, String> {
     // 3. Lọc sản phẩm theo Thương hiệu
     Page<Product> findByBrand_MaThuongHieu(String maThuongHieu, Pageable pageable);
 
-
-    // 5. Hàm bổ trợ cho logic "Set Null" khi xóa Danh mục/Thương hiệu
-    // Trả về List để duyệt vòng lặp set null nhanh hơn Page
-    List<Product> findByCategory_MaDanhMuc(String maDanhMuc);
-    List<Product> findByBrand_MaThuongHieu(String maThuongHieu);
-    List<Product> findBySupplier_MaNhaCungCap(String maNhaCungCap);
+    boolean existsByCategory_MaDanhMuc(String maDanhMuc);
+    boolean existsByBrand_MaThuongHieu(String maThuongHieu);
+    boolean existsBySupplier_MaNhaCungCap(String maNhaCungCap);
 }
